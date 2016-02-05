@@ -7,4 +7,8 @@ Before we start out building flux, we want to understand whats out there. This w
 | SWF |
 | Scooby |
 | Journey |
-
+| Activiti |
+| Airflow |
+| Ceryx |
+| Databuilder framework |
+| Processing framework |
