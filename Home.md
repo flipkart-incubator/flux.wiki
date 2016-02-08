@@ -10,5 +10,5 @@ Before we start out building flux, we want to understand whats out there. This w
 | Activiti |
 | Airflow |Good | A Dag can be constructed using code or UI. Concepts 1.Sensor: Waits for events to happen 2.Remote Execution: Triggers an operation in a remote system. 3Data transfers: Move data from one system to another | stand alone or distributed orchestration + state management | | managed cluster | written in python. Dags can be written in python. Uses Mysql as a store for backend. Can be compared to the likes of Azkhaban.
 | Ceryx |
-| Databuilder framework |
+| Databuilder framework | limited UI which depicts state information & metrics | DAG needs to be programmed | Local, orchestration + execution | has listeners which can be used to plot metrics, to achieve checkpointing and other services | Single node | It's a java library, user has to plug the desired functions using the listeners | 
 | Processing framework |
