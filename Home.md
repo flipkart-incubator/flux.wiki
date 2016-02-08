@@ -8,7 +8,7 @@ Before we start out building flux, we want to understand whats out there. This w
 | Scooby | Create & Edit workflows. (Need to figure if they have admin) | DAGs specified on console. Corresponding code is a camel route | Distributed, Orchestration (using camel) + Execution | Integrations with BigFoot, Varadhi, Spark, Drools | Managed cluster | <a href = 'https://docs.google.com/presentation/d/1NTGPORsO5eQ6RoVWBSWxHGvshk3q9PJlhvTEFDCESdE/edit#slide=id.g35f391192_00'> Presentation </a>
 | Journey |
 | Activiti |
-| Airflow |
+| Airflow |Good | A Dag can be constructed using code or UI. Concepts 1.Sensor: Waits for events to happen 2.Remote Execution: Triggers an operation in a remote system. 3Data transfers: Move data from one system to another | stand alone or distributed orchestration + state management | | managed cluster | written in python. Dags can be written in python. Uses Mysql as a store for backend. Can be compared to the likes of Azkhaban.
 | Ceryx |
 | Databuilder framework |
 | Processing framework |
