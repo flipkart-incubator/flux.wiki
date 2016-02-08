@@ -5,7 +5,7 @@ Before we start out building flux, we want to understand whats out there. This w
 | Component| UI <br> `Visualisations, Admin Tasks` | API/Modelling <br> `DAG/StateMachine, DSL/Annotation/Programming Interfaces, Events`| Runtime <br> `Local/Distributed, Orchestration/ Execution ` | Integration <br> `Configurations, Metrics, RPC support` | Deployment `Cluster Setup, Discovery`| Misc |
 | --- | --- | --- | --- | --- | --- |---|
 | SWF | Rich | SM can be modelled using programmatic constructs. Notion of 1) activities 2) workflow and 3) asynchronous methods can be used to achieve any workflow constructs. | Distributed + Orchestration | Versions as configurations, Reports, RPC not directly supported | Few AWS configurations to be added to register & start workflows | Still need to explore the UI
-| Scooby |
+| Scooby | Create & Edit workflows. (Need to figure if they have admin) | DAGs specified on console. Corresponding code is a camel route | Distributed, Orchestration (using camel) + Execution | Integrations with BigFoot, Varadhi, Spark, Drools | Managed cluster | <a href = 'https://docs.google.com/presentation/d/1NTGPORsO5eQ6RoVWBSWxHGvshk3q9PJlhvTEFDCESdE/edit#slide=id.g35f391192_00'> Presentation </a>
 | Journey |
 | Activiti |
 | Airflow |
