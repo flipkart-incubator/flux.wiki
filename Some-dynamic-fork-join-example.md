@@ -4,9 +4,9 @@ Any one writing a program would try to execute the following steps
 
 1. Split the Items in the bag into a list of small bags L
 2. for every Item in L 
-    a create a new Bag
-    b pack it
-    c ship it
+    **a create a new Bag
+    **b pack it
+    **c ship it
 
 3. mark as completed for W
                             
