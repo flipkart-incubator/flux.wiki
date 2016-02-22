@@ -1,4 +1,4 @@
-Dynamic Fork and Join use Case: Consider a warehousing use case where a big bag of weight W needs to be broken into small bags of weight less than or equal to w.  Each of these bags need to be scheduled to be packaged and shipped.
+**Dynamic Fork and Join use Case:** Consider a warehousing use case where a big bag of weight W needs to be broken into small bags of weight less than or equal to w.  Each of these bags need to be scheduled to be packaged and shipped.
 
 Any one writing a program would try to execute the following steps
 
