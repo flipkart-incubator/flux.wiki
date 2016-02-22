@@ -1,3 +1,4 @@
+[[SM_image.png]]
 <table>
 
 <tr>
