@@ -5,7 +5,7 @@
 3. The details would be sent to Admin for approval
 4. User would be created upon manual approval of Admin
 
-This can be modelled using Flux. After getting and validating user details, a notification will be sent to Admin for approval, and the workflow will be suspended. Once the admin approves the creation manually, an event will be raised which will resume the workflow.
+This can be modelled using Flux. After getting and validating user details, a notification will be sent to Admin for approval, and the workflow will be suspended until Admin does an action. Once the admin approves the creation manually, an event will be raised which will resume the workflow.
 
 The above scenario can be illustrated by below diagram.
 
