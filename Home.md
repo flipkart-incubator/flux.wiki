@@ -1,2 +1,1 @@
-Welcome to the flux wiki! Flux is a scalable, multi-tenant, distributed state machine based orchestrator
-
+Welcome to the flux wiki! Flux is a scalable, multi-tenant, distributed state machine based orchestrator. Flux intends to cater the needs of both a traditional state machine and an advanced workflow orchestrator. Please go through the wiki pages to find out more about flux.
