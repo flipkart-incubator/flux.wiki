@@ -17,4 +17,3 @@ In the above example the 2nd step in itself can be modelled as a different workf
 The following diagram illustrates the above scenario. Please note that the following diagram does not show case any architectural constructs like a queue or DB.
 
 
-![](http://howtodoinjava.com/wp-content/uploads/2014/05/fork-join-framework.png)
