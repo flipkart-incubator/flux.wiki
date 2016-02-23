@@ -12,7 +12,13 @@ To model the above state machine, Flux provides the following primitives
 
 **Hooks**: Hooks are add-ons that can be used to perform a task upon entry in or exit from a state. They do not raise an event and thus do not alter the flow of transitions of the state machine.
 
-
+| Current State | Task | Event Raised | Next State 
+| --- | --- | --- | --- |
+| Order Created | Decide if its COD/Online Payment | Process Online Payment | Payment Received
+| Order Created | Decide if its COD/Online Payment | Pack COD order | Order Packed
+| Order Packed | Pack order & proceed to shipment | Ship | Order Shipped
+| Order Shipped | Deliver Order | Deliver | Order Delivered
+ 
 <table>
 
 <tr>
