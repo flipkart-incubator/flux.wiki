@@ -3,5 +3,5 @@ Table Of Contents
 * [[What Flux is]]
 * [[Modelling Using Flux]]
     * [[E commerce order fulfilment]]
-    * [[Some dynamic fork-join example]]
+    * [[Dynamic fork-join example]]
 * [[Feature Set]]
