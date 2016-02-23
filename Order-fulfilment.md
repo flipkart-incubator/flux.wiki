@@ -1,6 +1,6 @@
 Consider a typical order fulfilment process:
 
-[[SM_image.png]]
+[[SM_image.jpg]]
 
 To model the above state machine, Flux provides the following primitives
 
