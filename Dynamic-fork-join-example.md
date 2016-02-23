@@ -10,7 +10,7 @@ Any one writing a program would try to execute the following steps
 
 3. mark as completed.
                             
-In the above scenario no of creation,pick and pack constructs that need to be formed are available only during runtime if the W, w and list of items are variables. This is what we intend to support in flux out of the box.
+In the above scenario no of creation,pick and pack constructs that need to be formed are available only during runtime if the W, w and list of items are variables. This is what we support in flux out of the box.
 
 In the above example the 2nd step in itself can be modelled as a different workflow. It is upto the choice of user. 
 
