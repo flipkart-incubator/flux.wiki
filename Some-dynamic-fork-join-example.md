@@ -15,4 +15,4 @@ In the above scenario no of creation,pick and pack constructs that need to be fo
 In the above example the 2nd step in itself can be modelled as a different workflow. It is upto the choice of user. 
 
 
-http://howtodoinjava.com/wp-content/uploads/2014/05/fork-join-framework.png
+![](http://howtodoinjava.com/wp-content/uploads/2014/05/fork-join-framework.png)
