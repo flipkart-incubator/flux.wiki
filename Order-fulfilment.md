@@ -1,3 +1,5 @@
+Consider a typical order fulfilment process:
+
 [[SM_image.png]]
 
 To model the above state machine, Flux provides the following primitives
@@ -11,6 +13,8 @@ To model the above state machine, Flux provides the following primitives
 **Event**: We model the transition table of an arbitrary state machine by the notion of events. A successful execution of a task can raise an Event. Each raised event can trigger a transition to another state
 
 **Hooks**: Hooks are add-ons that can be used to perform a task upon entry in or exit from a state. They do not raise an event and thus do not alter the flow of transitions of the state machine.
+
+We now show how the above state machine can be modelled using Flux primitives:
 
 <table>
 
