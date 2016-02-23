@@ -4,7 +4,7 @@ Table Of Contents
 * [[Modelling Using Flux]]
     * [[Order fulfilment]]
     * [[Dynamic fork-join example]]
-    * [[Wait for Manual Input]]
+    * [[Suspend/Resume]]
     * [[Rollback Support]]
     * [[Replay]]
 * [[Feature Set]]
