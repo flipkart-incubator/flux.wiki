@@ -14,5 +14,7 @@ In the above scenario no of creation,pick and pack constructs that need to be fo
 
 In the above example the 2nd step in itself can be modelled as a different workflow. If it is modelled as a different workflow flux will provide constructs to aggregate the results of all the workflow instances generated as a part of 2nd step for it be available in 3rd step.
 
+The following diagram illustrates the above scenario. Please note that the following diagram does not show case any architectural constructs like a queue or DB.
+
 
 ![](http://howtodoinjava.com/wp-content/uploads/2014/05/fork-join-framework.png)
