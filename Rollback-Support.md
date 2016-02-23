@@ -19,6 +19,9 @@ Thus, each task can fail independently - either due to a semantic error (failure
 It can be difficult to bring the system back to a stable state in case some tasks succeed and some failed. 
 
 As a convenience, users can define **rollback()** methods for each task to handle any cleanup activities. Flux would automatically trigger rollbacks in case of an un handled or unexpected error.
+
+[[Flux-Rollback2.png]]
+
 Additionally, users can use the flux context to save any local context that may be needed for a rollback
 
     num_batches := N/B
