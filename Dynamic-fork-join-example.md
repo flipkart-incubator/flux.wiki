@@ -8,7 +8,7 @@ Any one writing a program would try to execute the following steps
     * b.pack it
     * c.ship it
 
-3. mark as completed.
+3. Collect the List of w size bags.
                             
 In the above scenario no of creation,pick and pack constructs that need to be formed are available only during runtime if the W, w and list of items are variables. This is what we support in flux out of the box.
 
