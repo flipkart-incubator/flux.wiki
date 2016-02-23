@@ -1,4 +1,4 @@
-Flux provides the following primitives in order to model any [[State Machine]]
+Flux provides the following primitives in order to model any [State Machine](https://github.com/flipkart-incubator/flux/wiki/What-is-a-State-Machine)
 
 **StateMachine** : This is comprised of a set of states.
 
