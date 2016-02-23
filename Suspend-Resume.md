@@ -1,4 +1,4 @@
-**Suspend/Resume:** Consider a scenario where an user is getting created/registered in a system. The following steps will be carried out to create a user.
+**Suspend/Resume:** Consider a scenario where a user is getting created/registered in a system. The following steps will be carried out to create a user.
 
 1. Provide User details to system
 2. Validate User details
