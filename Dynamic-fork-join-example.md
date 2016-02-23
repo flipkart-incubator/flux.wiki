@@ -4,9 +4,12 @@ Any one writing a program would try to execute the following steps
 
 1. Split the Items in the bag into a list of small bags L
 2. for every Item in L
+
+   2` -> (
     * a.create a new Bag
     * b.pack it
-    * c.ship it
+    * c.ship it)
+   
 
 3. Publish bags list information.
                             
@@ -16,4 +19,4 @@ In the above example the 2nd step in itself can be modelled as a different workf
 
 The following diagram illustrates the above scenario. Please note that the following diagram does not show case any architectural constructs like a queue or DB.
 
-
+[[fork-join.jpg]]
