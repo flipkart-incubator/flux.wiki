@@ -10,7 +10,7 @@ Any one writing a program would try to execute the following steps
 
 3. Publish bags list information.
                             
-In the above scenario no of creation,pick and pack constructs that need to be formed are available only during runtime if the W, w and list of items are variables. This is what we support in flux out of the box.
+In the above scenario no of creation,pick and pack constructs that need to be formed are available only during runtime assuming that the W, w and list of items are variables. This is what we support in flux out of the box.
 
 In the above example the 2nd step in itself can be modelled as a different workflow. If it is modelled as a different workflow flux will provide constructs to aggregate the results of all the workflow instances generated as a part of 2nd step for it be available in 3rd step.
 
