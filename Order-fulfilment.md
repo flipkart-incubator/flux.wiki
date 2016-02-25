@@ -77,9 +77,10 @@ Or, alternatively, this is how we can represent the above table in code
             }
         );
 
-        final StateMachineDefinition fulfilment = new StateMachineDefinition("Simple Order Fulfilment", "Fulfilment", /* Description & Name */
-            Arrays.asList(orderCreated, orderShipped, orderPacked), /* List of states as defined above */
-            "order created");
+        final StateMachineDefinition fulfilment = new StateMachineDefinition(
+            "Simple Order Fulfilment", "Fulfilment", /* Description & Name */
+            Arrays.asList(orderCreated, orderShipped, orderPacked),
+            "order created" /* Start State */);
         
         /* Upon submitting the above StateMachineDefinition to the flux, 
         Flux will co-ordinate the execution of tasks depending on events raised during runtime */
