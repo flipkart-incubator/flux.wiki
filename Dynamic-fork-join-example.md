@@ -22,69 +22,79 @@ The following diagram illustrates the above scenario. Please note that the follo
 [[fork-join.jpg]]
 
 
+Or, alternatively, we can write code using Flux primitives as follows
+
 ```
 public void createBagProcessorMachine() {
-
   final StateMachineDefinition bagProcessingMachine =
     new StateMachineDefinition("BagProcessor","BagProcessor",Collections.emptyList(),"split bags");
-
   final StateDefinition splitState = new StateDefinition(
       "split bags",
       Collections.<EventDefinition>emptySet(),
-      new Task() {
-        public Pair<Event, FluxError> execute(Event... events) {
-          List<SmallBag> smallBagList;
-          /* Populate smallBagList */
-          return new Pair<>(new Event("bags split", asJson(smallBagList)), null);
-        }
-      }
+      new SplitBagTask()
       );
-
   final StateDefinition processBags = new StateDefinition(
       "process bags",
       Collections.singleton(new EventDefinition("bags split")),
-      new Task() {
-        public Pair<Event, FluxError> execute(Event... events) {
-          /* Retrieve smallBagList from event data */
-          List<SmallBag> smallBagList = fromJson(events[0].getEventData());
-          List<Event> eventList = new ArrayList<>();
-          for (int i = 0; i < smallBagList.size(); i++) {
-            bagProcessingMachine.addStateDefinition(new StateDefinition(
-                "processBag" + i,
-                Collections.singleton(new EventDefinition("processBag" + i)),
-                new Task() {
-                  public Pair<Event, FluxError> execute(Event... events) {
-                    /* Actual Task of create + pack + ship */
-                    return new Pair<>(new Event("done_processBag" + i), null);
-                  }
-                }
-                ));
-            eventList.add(new Event("processBag" + i, asJson(smallBagList.get(i))));
-          }
-          Set<EventDefinition> endStateDependencies = formEndStateDependencies("done_processBag", eventList.size());
-          bagProcessingMachine.addStateDefinition(new StateDefinition(
-                "end state",
-                endStateDependencies,
-                new Task() {
-                  public Pair<Event, FluxError> execute(Event... events) {
-                    /* Mark completion */
-                    return null;
-                  }
-                }
-                ));
-          return new Pair<>(new Event("forkEvent", asJson(eventList)));
-          /* The forkEvent will be processed by flux. The eventList will be unpacked and processed */
-        }
-      }
-  );
+      new ProcessBagsTask()
+      );
   bagProcessingMachine.addStateDefinition(splitState);
   bagProcessingMachine.addStateDefinition(processBags);
 }
-private Set<EventDefinition> formEndStateDependencies(String eventNamePrefix, int numberOfEventDefinitions) {
+
+class SplitBagTask implements Task {
+  public Pair<Event, FluxError> execute(Event... events) {
+    List<SmallBag> smallBagList;
+    /* Populate smallBagList */
+    return new Pair<>(new Event("bags split", asJson(smallBagList)), null);
+  }
+}
+
+class ProcessBagsTask implements Task {
+  public Pair<Event, FluxError> execute(Event... events) {
+    /* Retrieve smallBagList from event data */
+    List<SmallBag> smallBagList = fromJson(events[0].getEventData());
+    List<Event> eventList = new ArrayList<>();
+    for (int i = 0; i < smallBagList.size(); i++) {
+      FluxContext.retrieveStateMachine().addStateDefinition(new StateDefinition(
+            "processBag" + i,
+            Collections.singleton(new EventDefinition("processBag" + i)),
+            new ProcessBagsTask()
+            ));
+      eventList.add(new Event("processBag" + i, asJson(smallBagList.get(i))));
+    }
+    Set<EventDefinition> endStateDependencies = formEndStateDependencies("done_processBag", eventList.size());
+    FluxContext.retrieveStateMachine().addStateDefinition(new StateDefinition(
+          "end state",
+          endStateDependencies,
+          new MarkCompleteTask()
+          ));
+    return new Pair<>(new Event("forkEvent", asJson(eventList)));
+    /* The forkEvent will be processed by flux. The eventList will be unpacked and processed */
+  }
+}
+
+class ProcessSmallBagTask implements Task {
+  public Pair<Event, FluxError> execute(Event... events) {
+    /* Actual Task of create + pack + ship */
+    String eventName = events[0].getName();
+    return new Pair<>(new Event("done_"+eventName), null);
+  }
+}
+
+class MarkCompleteTask implements Task {
+  public Pair<Event, FluxError> execute(Event... events) {
+    /* Mark completion */
+    return null;
+  }
+}
+
+public Set<EventDefinition> formEndStateDependencies(String eventNamePrefix, int numberOfEventDefinitions) {
   Set<EventDefinition> dependencies = new HashSet<>();
   for (int i = 0 ; i < numberOfEventDefinitions ; i++ ) {
     dependencies.add(new EventDefinition(eventNamePrefix+i));
-  }
-  return dependencies;
+   }
+   return dependencies;
 }
 ```
+*Note*: The above example assumes a FluxContext. The DSL provided would provide a way to write the same example without the client having a knowledge of FluxContext
