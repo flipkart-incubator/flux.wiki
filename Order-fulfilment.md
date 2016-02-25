@@ -22,7 +22,7 @@ We now show how the above state machine can be modelled using Flux primitives:
 </tr>
 
 <tr>
-<td>Pack COD order</td>
+<td>Pack</td>
 <td>Order Packed</td>
 </tr>
 
