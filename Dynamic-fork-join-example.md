@@ -46,13 +46,20 @@ public class WarehouseActivity implements Acitivity {
 Public BagProcessor implements Workflow {
 
   private List<BagInformation> bagInformation;
+  @Wait private List<BagInformation> newList;
 
   @Execute
-   public void processBags(){
+   public List<BagInformation> processBags(){
       for(BagInformation info: bagInformation){
 
-               
+         // dynamic fork and join  
+          TaskUnitResult<BagInformation> result1 =  info.createBag();
+          TaskUnitResult<BagInformation> result2 =  info.packBag(); 
+          TaskUnitResult<BagInformation> result3 =  info.shipBag();
+          newList.add(bagInformation.update(result3));     
       }
+      
+      return newList;
    }
 }
 
