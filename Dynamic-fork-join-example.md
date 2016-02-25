@@ -20,3 +20,23 @@ In the above example the 2nd step in itself can be modelled as a different workf
 The following diagram illustrates the above scenario. Please note that the following diagram does not show case any architectural constructs like a queue or DB.
 
 [[fork-join.jpg]]
+
+
+
+
+public class WarehouseActivity implements Acitivity {
+
+   private BagInformation bigBagInformation;
+   private double weight
+   private BagProcessor processor;
+
+
+   @Execute
+   public void splitBags() {
+
+      TaskUnitResult<List<BagInformation>> smallBags = bigBagInformation.split(weight);
+      @Wait TaskUnitResult<List<BagInformation>> processedBags = processor.processBags(smallBags);      
+       PublishBagsInformation(processedBags)      
+       
+   }
+}
