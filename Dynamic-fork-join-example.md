@@ -23,7 +23,6 @@ The following diagram illustrates the above scenario. Please note that the follo
 
 
 ```
-
 public class WarehouseActivity implements Acitivity {
 
    private BagInformation bigBagInformation;
@@ -35,9 +34,25 @@ public class WarehouseActivity implements Acitivity {
    public void splitBags() {
 
       TaskUnitResult<List<BagInformation>> smallBags = bigBagInformation.split(weight);
-      @Wait TaskUnitResult<List<BagInformation>> processedBags = processor.processBags(smallBags);      
+      processor = new BagProcessor(smallBags);
+      @Wait TaskUnitResult<List<BagInformation>> processedBags = processor.processBags();   //2nd task   
        PublishBagsInformation(processedBags)      
        
+   }
+}
+
+
+
+Public BagProcessor implements Workflow {
+
+  private List<BagInformation> bagInformation;
+
+  @Execute
+   public void processBags(){
+      for(BagInformation info: bagInformation){
+
+               
+      }
    }
 }
 
