@@ -1,4 +1,8 @@
-**Dynamic Looping (Fork and Join):** Consider a warehousing use case where a big bag of weight W needs to be broken into small bags of weight less than or equal to w.  Each of these bags need to be scheduled to be packaged and shipped.
+As mentioned, Flux also helps model traditional Workflows where a sequence of defined tasks need to be executed one after the other. 
+
+A special case of such workflows, is to implement a **Dynamic Fork-Join** where the number of "tasks" to be executed can be determined only at runtime.
+
+Consider a warehousing use case where a big bag of weight W needs to be broken into small bags of weight less than or equal to w.  Each of these bags need to be scheduled to be packaged and shipped.
 
 Any one writing a program would try to execute the following steps
 
@@ -13,13 +17,11 @@ Any one writing a program would try to execute the following steps
 
 3. Publish bags list information.
                             
-In the above scenario number of creation,pick and pack constructs that need to be formed are available only during runtime assuming that the W, w and list of items are variables. Flux supports this out of the box.
+In the above scenario *number* of creation,pick and pack constructs that need to be exectuted are available only during runtime and depend on *W*. 
 
-In the above example the 2nd step in itself can be modelled as a different workflow. If it is modelled as a different workflow flux will provide constructs to aggregate the results of all the workflow instances generated as a part of 2nd step for it be available in 3rd step.
+The following diagram illustrates the above scenario:
 
-The following diagram illustrates the above scenario. Please note that the following diagram does not show case any architectural constructs like a queue or DB.
-
-[[fork-join.jpg]]
+[[fork_join.png]]
 
 
 Or, alternatively, we can write code using Flux primitives as follows
