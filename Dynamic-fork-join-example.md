@@ -22,7 +22,7 @@ The following diagram illustrates the above scenario. Please note that the follo
 [[fork-join.jpg]]
 
 
-
+```
 
 public class WarehouseActivity implements Acitivity {
 
@@ -40,3 +40,5 @@ public class WarehouseActivity implements Acitivity {
        
    }
 }
+
+```
