@@ -23,44 +23,58 @@ The following diagram illustrates the above scenario. Please note that the follo
 
 
 ```
-public class WarehouseActivity implements Acitivity {
+final StateMachineDefinition bagProcessingMachine = 
+            new StateMachineDefinition("BagProcessor","BagProcessor",Collections.emptyList(),"split bags");
 
-   private BagInformation bigBagInformation;
-   private double weight
-   private BagProcessor processor;
+        final StateDefinition splitState = new StateDefinition(
+            "split bags",
+            Collections.<EventDefinition>emptySet(),
+            new Task() {
+                public Pair<Event, FluxError> execute(Event... events) {
+                    List<SmallBag> smallBagList;
+                    /* Populate smallBagList */
+                    return new Pair<Event, FluxError>(new Event("bags split", asJson(smallBagList)), null);
+                }
+            }
+        );
 
-
-   @Execute
-   public void splitBags() {
-
-      TaskUnitResult<List<BagInformation>> smallBags = bigBagInformation.split(weight);
-      processor = new BagProcessor(smallBags);
-      @Wait TaskUnitResult<List<BagInformation>> processedBags = processor.processBags();   //2nd task   
-       PublishBagsInformation(processedBags)      
-       
-   }
-}
-
-
-
-Public BagProcessor implements Workflow {
-
-  private List<BagInformation> bagInformation;
-  @Wait private List<BagInformation> newList;
-
-  @Execute
-   public List<BagInformation> processBags(){
-      for(BagInformation info: bagInformation){
-
-         // dynamic fork and join  
-          TaskUnitResult<BagInformation> result1 =  info.createBag();
-          TaskUnitResult<BagInformation> result2 =  info.packBag(); 
-          TaskUnitResult<BagInformation> result3 =  info.shipBag();
-          newList.add(bagInformation.update(result3));     
-      }
-      
-      return newList;
-   }
-}
-
+        final StateDefinition processBags = new StateDefinition(
+            "process bags",
+            Collections.singleton(new EventDefinition("bags split")),
+            new Task() {
+                public Pair<Event, FluxError> execute(Event... events) {
+                    /* Retrieve smallBagList from event data */
+                    List<SmallBag> smallBagList = fromJson(events[0].getEventData());
+                    List<Event> eventList = new ArrayList<Event>();
+                    for (int i = 0; i < smallBagList.size(); i++) {
+                        bagProcessingMachine.addStateDefinition(new StateDefinition(
+                            "processBag" + i,
+                            Collections.singleton(new EventDefinition("processBag" + i)),
+                            new Task() {
+                                public Pair<Event, FluxError> execute(Event... events) {
+                                    /* Actual Task of create + pack + ship */
+                                    return new Pair<Event, FluxError>(new Event("done_processBag" + i), null);
+                                }
+                            }
+                        ));
+                        eventList.add(new Event("processBag" + i, asJson(smallBagList.get(i))));
+                    }
+                    Set<EventDefinition> endStateDependencies = formEndStateDependencies("done_processBag", eventList.size());
+                    bagProcessingMachine.addStateDefinition(new StateDefinition(
+                        "end state",
+                        endStateDependencies,
+                        new Task() {
+                            public Pair<Event, FluxError> execute(Event... events) {
+                                /* Mark completion */
+                                return null;
+                            }
+                        }
+                    ));
+                    return new Pair<Event, FluxError>(new Event("forkEvent", asJson(eventList)));
+                    /* The forkEvent will be processed by flux. The eventList will be unpacked and processed */
+                }
+            }
+        );
+        bagProcessingMachine.addStateDefinition(splitState);
+        bagProcessingMachine.addStateDefinition(processBags);
 ```
