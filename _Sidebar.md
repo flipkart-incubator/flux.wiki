@@ -3,7 +3,7 @@ Table Of Contents
 * [[What Flux is]]
 * [[Modelling Using Flux]]
     * [[Order fulfilment]]
-    * [[Dynamic fork-join example]]
+    * [[Dynamic Fork-Join]]
     * [[Suspend/Resume]]
     * [[Rollback Support]]
     * [[Replay]]
