@@ -45,7 +45,7 @@ Or, alternatively, this is how we can represent the above table in code
 
         final StateDefinition orderCreated = new StateDefinition(
             "order created", /* Name of the state */
-            Collections.<EventDefinition>emptySet(), /* State does not depend on any other event */
+            Collections.<EventDefinition>emptySet(), /* No Dependencies */
             new Task() { /* Task to be executed */
             public Pair<Event, FluxError> execute(Event... events) {
                 /* if order is COD */
@@ -57,7 +57,8 @@ Or, alternatively, this is how we can represent the above table in code
 
         final StateDefinition orderPacked = new StateDefinition(
             "order packed" /* Name of the state */,
-            Collections.singleton(new EventDefinition("Pack")) /* Depends on the "Pack" event */,
+            /* Depends on the "Pack" event. Pack event can be raised by Order Created OR after Payment Received */
+            Collections.singleton(new EventDefinition("Pack")) ,
             new Task() {
                 public Pair<Event, FluxError> execute(Event... events) {
                     /* Work related to packing order */
