@@ -97,4 +97,4 @@ public Set<EventDefinition> formEndStateDependencies(String eventNamePrefix, int
    return dependencies;
 }
 ```
-*Note*: The above example assumes a FluxContext. The DSL provided would provide a way to write the same example without the client having a knowledge of FluxContext
+*Note*: The above example assumes a FluxContext. We're working on a DSL that would provide a way to write the same example without the client having a knowledge of FluxContext
