@@ -2,7 +2,7 @@ Table Of Contents
 * [[What is a State Machine]]
 * [[What Flux is]]
 * [[Modelling Using Flux]]
-    * [[Order fulfilment]]
+    * [[Traditional State Machine - Order Fulfilment]]
     * [[Dynamic Fork-Join]]
     * [[Suspend/Resume]]
     * [[Rollback Support]]
