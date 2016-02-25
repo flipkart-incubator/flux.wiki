@@ -34,7 +34,7 @@ We now show how the above state machine can be modelled using Flux primitives:
 </tr>
 
 <tr>
-<td>Order Packed</td>
+<td>Order Shipped</td>
 <td>Deliver Order</td>
 <td>Deliver</td>
 <td>Order Delivered</td>
