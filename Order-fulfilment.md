@@ -81,7 +81,12 @@ final StateMachineDefinition fulfilment = new StateMachineDefinition(
     "Simple Order Fulfilment", "Fulfilment", /* Description & Name */
     Arrays.asList(orderCreated, orderShipped, orderPacked),
     "order created" /* Start State */);
-        
-/* Upon submitting the above StateMachineDefinition to the flux, 
-Flux will co-ordinate the execution of tasks depending on events raised during runtime */
 ````
+We can begin the execution of the state machine using WorkflowExecutionController
+
+```
+workflowExecutionController.init(fulfilment);
+```
+
+Once the state machine is initialised, Flux would begin processing the state(s) that do not have any dependencies
+For the example given above, this would be the "order created" state
