@@ -8,3 +8,4 @@ Table Of Contents
     * [[Rollback Support]]
     * [[Replay]]
 * [[Feature Set]]
+* [[Design]]
