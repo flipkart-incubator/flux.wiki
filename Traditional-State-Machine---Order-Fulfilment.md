@@ -1,6 +1,6 @@
 Consider a typical order fulfilment process:
 
-[[SM_image.jpg]]
+[[order_fulfilment.png]]
 
 
 We now show how the above state machine can be modelled using Flux primitives:
@@ -11,33 +11,28 @@ We now show how the above state machine can be modelled using Flux primitives:
 <th>Current State</th>
 <th>Task</th>
 <th>Event raised</th>
-<th>Next State</th>
 </tr>
 
 <tr>
 <td rowspan="2">Order Created</td>
 <td rowspan="2">Decide if it's COD/online payment</td>
-<td>Process Online payment</td>
-<td>Payment Received</td>
 </tr>
 
 <tr>
-<td>Pack</td>
-<td>Order Packed</td>
+<td>Payment Pending</td>
+<td><b>OR</b> Order Confirmed</td>
 </tr>
 
 <tr>
 <td>Order Packed</td>
 <td>Pack order & proceed to shipment</td>
-<td>Ship</td>
-<td>Order Shipped</td>
+<td>Hub Scan-In</td>
 </tr>
 
 <tr>
 <td>Order Shipped</td>
-<td>Deliver Order</td>
-<td>Deliver</td>
-<td>Order Delivered</td>
+<td>Route order to final destination</td>
+<td>Package Ready</td>
 </tr>
 </table>
 
@@ -49,30 +44,30 @@ final StateDefinition orderCreated = new StateDefinition(
     new Task() { /* Task to be executed */
         public Pair<Event, FluxError> execute(Event... events) {
         /* if order is COD */
-        return new Pair<Event, FluxError>(new Event("Pack"),null);
+        return new Pair<Event, FluxError>(new Event("Order Confirmed"),null);
         /* if order is for online payment */
-        return new Pair<Event, FluxError>(new Event("Process Online Payment"),null);
+        return new Pair<Event, FluxError>(new Event("Payment Pending"),null);
     }
 });
 
 final StateDefinition orderPacked = new StateDefinition(
     "order packed" /* Name of the state */,
     /* Depends on the "Pack" event. Pack event can be raised by Order Created OR after Payment Received */
-    Collections.singleton(new EventDefinition("Pack")) ,
+    Collections.singleton(new EventDefinition("Order Confirmed")) ,
     new Task() {
         public Pair<Event, FluxError> execute(Event... events) {
             /* Work related to packing order */
-            return new Pair<Event, FluxError>(new Event("Ship"),null);
+            return new Pair<Event, FluxError>(new Event("Hub Scan-In"),null);
         }
     }
 );
 
 final StateDefinition orderShipped = new StateDefinition(
     "order shipped"/* Name of the state */,
-    Collections.singleton(new EventDefinition("Ship")) /* Depends on the "Ship" event */,
+    Collections.singleton(new EventDefinition("Hub Scan-In")) /* Depends on the "Ship" event */,
     new Task() {
         public Pair<Event, FluxError> execute(Event... events) {
-            return new Pair<Event, FluxError>(new Event("Deliver",null));
+            return new Pair<Event, FluxError>(new Event("Package Ready",null));
         }
     }
 );
