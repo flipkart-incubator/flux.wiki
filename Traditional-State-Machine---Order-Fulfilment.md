@@ -16,10 +16,9 @@ We now show how the above state machine can be modelled using Flux primitives:
 <tr>
 <td rowspan="2">Order Created</td>
 <td rowspan="2">Decide if it's COD/online payment</td>
-</tr>
-
-<tr>
 <td>Payment Pending</td>
+</tr>
+<tr>
 <td><b>OR</b> Order Confirmed</td>
 </tr>
 
@@ -52,7 +51,7 @@ final StateDefinition orderCreated = new StateDefinition(
 
 final StateDefinition orderPacked = new StateDefinition(
     "order packed" /* Name of the state */,
-    /* Depends on the "Pack" event. Pack event can be raised by Order Created OR after Payment Received */
+    /* Depends on the "Order Confirmed" event. The event can be raised by Order Created OR after Payment Received */
     Collections.singleton(new EventDefinition("Order Confirmed")) ,
     new Task() {
         public Pair<Event, FluxError> execute(Event... events) {
@@ -64,7 +63,7 @@ final StateDefinition orderPacked = new StateDefinition(
 
 final StateDefinition orderShipped = new StateDefinition(
     "order shipped"/* Name of the state */,
-    Collections.singleton(new EventDefinition("Hub Scan-In")) /* Depends on the "Ship" event */,
+    Collections.singleton(new EventDefinition("Hub Scan-In")) /* Depends on the "Hub Scan-In" event */,
     new Task() {
         public Pair<Event, FluxError> execute(Event... events) {
             return new Pair<Event, FluxError>(new Event("Package Ready",null));
