@@ -25,13 +25,16 @@ We now show how the above state machine can be modelled using Flux primitives:
 <tr>
 <td>Order Packed</td>
 <td>Pack order & proceed to shipment</td>
-<td>Hub Scan-In</td>
+<td>Package Ready</td>
 </tr>
 
 <tr>
-<td>Order Shipped</td>
-<td>Route order to final destination</td>
-<td>Package Ready</td>
+<td rowspan="2" >Order Shipped</td>
+<td rowspan="2"> Route order to final destination.<br> Proceed for final mile delivery</td>
+<td>Ready For Delivery</td>
+</tr>
+<tr>
+<td><b>OR</b> Payment Pending</td>
 </tr>
 </table>
 
@@ -56,17 +59,20 @@ final StateDefinition orderPacked = new StateDefinition(
     new Task() {
         public Pair<Event, FluxError> execute(Event... events) {
             /* Work related to packing order */
-            return new Pair<Event, FluxError>(new Event("Hub Scan-In"),null);
+            return new Pair<Event, FluxError>(new Event("Package Ready"),null);
         }
     }
 );
 
 final StateDefinition orderShipped = new StateDefinition(
     "order shipped"/* Name of the state */,
-    Collections.singleton(new EventDefinition("Hub Scan-In")) /* Depends on the "Hub Scan-In" event */,
+    Collections.singleton(new EventDefinition("Package Ready")) /* Depends on the "Package Ready" event */,
     new Task() {
         public Pair<Event, FluxError> execute(Event... events) {
-            return new Pair<Event, FluxError>(new Event("Package Ready",null));
+            /* if order is COD */
+              return new Pair<Event, FluxError>(new Event("Payment Pending",null));
+            /* if order is Already paid for */
+              return new Pair<Event, FluxError>(new Event("Ready for Delivery",null));  
         }
     }
 );
