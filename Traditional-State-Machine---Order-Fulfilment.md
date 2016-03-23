@@ -90,4 +90,59 @@ workflowExecutionController.init(fulfilment);
 
 Once the state machine is initialised, Flux would begin processing the state(s) that do not have any dependencies.
 
-For the example given above, this would be the "order created" state
+For the example given above, this would be the "order created" state.
+<hr>
+The above code illustrates how Flux would execute a state machine. We have made it a lot simpler for developers to write the same State Machine as something very similar to regular Java code.
+
+Firstly, we can annotate any public method with the `@Workflow` annotation to indicate that it defines the state transitions
+```
+public class SimpleOrderFulfilmentWorkflow {
+    @Workflow(version = 1)
+    public void start(OrderData orderData) {
+
+        final Promise<CreatedOrder> createdOrder = orderManager.create(orderData);
+        /* Now, we are in the Order Created state of the state machine */
+        
+        Promise<ConfirmedOrder> confirmedOrder = processPaymentIfRequired(createdOrder);
+        /* With a confirmed order, we can now proceed for packing */
+
+        /* Warehouse service can pack a confirmed order 
+           Notice how we are staying true to the state transition diagram above by explicitly defining confirmedOrder as a dependency before beginning order packing
+        */
+
+        final Promise<PackedOrder> readyPackage = warehouseService.packOrder(confirmedOrder);
+  
+        /* Shipment service can ship a ready Package */
+        final Promise<OrderDeliveryInformation> orderDeliveryInformation = shipmentService.ship(readyPackage);
+    }
+}
+```
+
+This looks like vanilla java code, except for the presence of the `Promise<V>` variables. 
+
+Also, each of the methods above -  `orderManager.create()`, `processPaymentIfRequired()`, `warehouseService.packOrder()` and `shipmentService.ship()` are annotated with Flux's `@Task` annotation.
+
+What this means is that when the start() method [annotated with `@Workflow`] is invoked, it basically "submits" the execution flow to the Flux engine.
+
+The Flux engine, then, orchestrates the the state transitions by asynchronously invoking the actual code. Any dependency between two invocations is specified using `Promise<V>` variables.
+`Promise<V>` variables can be thought of carrying the promise of the corresponding event being raised. Once a method executes successfully, the returned value is received as an `Event<>` by the Flux engine.
+Once the event is actually raised, the method (or, more formally, the task associated with a particular state) can be entered.
+By specifying a signature like `warehouseService.packOrder(Promise<ConfirmedOrder>)`, it is understood that the `packOrder()` method can be invoked only once the Promise of a confirmedOrder is fulfilled.
+
+In the above example, the promise of the `ConfirmedOrder` is fulfilled by the `processPaymentIfRequired()` method
+
+```
+@Task(version = 1, timeout = 1000l)
+public Promise<ConfirmedOrder> processPaymentIfRequired(Promise<CreatedOrder> createdOrderPromise) {
+        /* Given that we are in the "Order Created" state of the state machine, we decide on how to proceed */
+        final CreatedOrder createdOrder = createdOrderPromise.get();
+        if (createdOrder.isCod()){
+            /* The call to paymentService.processOnlinePayment() is equivalent to raising the "Payment Pending" event. */
+            return orderManager.confirmOrder(createdOrderPromise,paymentService.processOnlinePayment(createdOrderPromise));
+        } else {
+            return orderManager.confirmOrder(createdOrderPromise);
+        }
+    }
+```
+
+The complete set of examples on how to define State Machines or Workflows is located in the examples module of the flux code base.
