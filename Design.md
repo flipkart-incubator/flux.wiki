@@ -8,4 +8,4 @@ The different runtime types supported by Flux are shown below:
 The design of the Flux runtime is as shown below:
 ![Flux runtime design](https://github.com/flipkart-incubator/flux/raw/master/docs/Flux-runtime-design.png)
 
-* Overall design and tech choices are described here : (https://github.com/flipkart-incubator/flux/blob/master/docs/Overall_Design.md)
+Overall design and tech choices are described here : (https://github.com/flipkart-incubator/flux/blob/master/docs/Overall_Design.md)
