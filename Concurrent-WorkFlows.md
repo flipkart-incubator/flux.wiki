@@ -1,4 +1,5 @@
 Consider the following simple workflow:
+
 [[basic_workflow.png]]
 
 Such a workflow can be expressed using the following code:
