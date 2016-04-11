@@ -1,4 +1,4 @@
-The code for the example below can be viewed at [SimpleDecisionWorkflow](../examples/src/main/java/com/flipkart/flux/examples/decision/SimpleDecisionWorkflow.java)
+The code for the example below can be viewed at [SimpleDecisionWorkflow](../../tree/master/examples/src/main/java/com/flipkart/flux/examples/decision/SimpleDecisionWorkflow.java)
 
 There will be cases where a workflow needs to execute differently based on different conditions during execution time.
 
