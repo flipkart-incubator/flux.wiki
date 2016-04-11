@@ -10,6 +10,7 @@ Table Of Contents
 * [[Feature Set]]
 * [[Design]]
 * [[Flux Client]]
+    * [[Basics]]
     * [[Expressing Workflows]]
         * [[Concurrent WorkFlows]]
         * [[Dynamic Fork-Joins]]
@@ -18,3 +19,4 @@ Table Of Contents
         * [[Pick First Branch]]
         * [[Wait for External Events]]
         * [[Loops]]
+    * [[Under The Hood]]
