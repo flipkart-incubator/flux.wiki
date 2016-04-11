@@ -1,4 +1,4 @@
-The code for the following example can be found at [SimpleForkJoinWorkflow](../flux/examplex/src/main/java/com/flipkart/flux/examples/forkjoin/SimpleForkJoinWorkflow.java)
+The code for the following example can be found at [SimpleForkJoinWorkflow](../../tree/master/examples/src/main/java/com/flipkart/flux/examples/forkjoin/SimpleForkJoinWorkflow.java)
 
 There are many cases within a workflow where a number of tasks can be executed concurrently (to speed up execution) and their results collated at a single point. This is a referred to as a fork-join.
 At times, the number of such tasks to be "forked" is only known at run time. This is called a dynamic fork-join.
