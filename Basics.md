@@ -13,7 +13,7 @@ To begin, include the maven dependency in your code (currently available in Flip
     <snapshots/>
     <id>snapshots</id>
     <name>libs-snapshots</name>
-    <url>http://artifactory.nm.flipkart.com:8081/artifactory/libs-snapshots</url>
+    <url>http://artifactory.nm.flipkart.com:8081/artifactory/libs-snapshots-local</url>
 </repository>
 
 ```
