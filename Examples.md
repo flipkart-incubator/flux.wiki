@@ -26,4 +26,4 @@ cd examples
 ./run_example.sh com.flipkart.flux.examples.decision.RunUserVerificationWorkflow
 ```
 
-Or, simply run com.flipkart.flux.examples.decision.RunUserVerificationWorkflow in your IDE
+Or, simply run `com.flipkart.flux.examples.decision.RunUserVerificationWorkflow` in your IDE
