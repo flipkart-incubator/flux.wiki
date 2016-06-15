@@ -1,6 +1,7 @@
 Table Of Contents
 * [[What is a State Machine]]
 * [[What Flux is]]
+* [[Getting started and Examples]]
 * [[Modelling Using Flux]]
     * [[Traditional State Machine - Order Fulfilment]]
     * [[Dynamic Fork-Join]]
