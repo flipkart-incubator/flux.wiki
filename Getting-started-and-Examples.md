@@ -1,5 +1,6 @@
 The Flux client library provides constructs to express and maintain workflows using vanilla Java code.
-
+###Getting Started
+---
 ####Download
 To begin, include the maven dependency in your code (currently available in Flipkart's internal artifactory)
 ```
