@@ -16,7 +16,28 @@ Add the following repository to your Maven settings or POM build file to access 
 Flux is made up of multiple modules. These modules allow users to write their own workflows using the client SDK or just use the runtime engine and its Http API interface.
 Version of these artifacts map to stable releases. For e.g. **1.0.0** for Version 1.0.0.
 
+### Examples
+| GroupID/Org | ArtifactID/Name | Description |
+|:------------|:----------------|:------------|
+| com.flipkart.flux   | examples   |     Examples for different Flux features
+
 ### Client SDK
 | GroupID/Org | ArtifactID/Name | Description |
 |:------------|:----------------|:------------|
 | com.flipkart.flux   | client   |     Client SDK for writing workflows and state machines
+
+### Runtime
+| GroupID/Org | ArtifactID/Name | Description |
+|:------------|:----------------|:------------|
+| com.flipkart.flux   | task   |     Task execution support, Concurrency, Retries
+| com.flipkart.flux   | runtime   |     Container for Flux, the API gateways, State management
+
+### Model
+| GroupID/Org | ArtifactID/Name | Description |
+|:------------|:----------------|:------------|
+| com.flipkart.flux   | model   |     Domain entities and interfaces for programming on Flux
+
+### Persistence-MySQL
+| GroupID/Org | ArtifactID/Name | Description |
+|:------------|:----------------|:------------|
+| com.flipkart.flux   | persistence-mysql   |     Persistence bindings for MySQL
