@@ -1,6 +1,6 @@
-# flux Design
+# Flux Design
 
-This page provides information on various elements of flux design. Work is progress design is captured as separate pages.
+This page provides information on various elements of Flux design. Work is progress design is captured as separate pages.
 
 The different runtime types supported by Flux are shown below: 
 ![Runtimes](https://github.com/flipkart-incubator/flux/raw/master/docs/Flux-runtimes.png)
