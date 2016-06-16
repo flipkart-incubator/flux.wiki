@@ -1,16 +1,22 @@
-To begin, include the maven dependency in your code (currently available in Flipkart's internal artifactory)
-```
-<dependency>
-    <groupId>com.flipkart.flux</groupId>
-    <artifactId>client</artifactId>
-    <version>1.0-SNAPSHOT</version>
-<dependency>
+This page lists Maven Dependencies for applications that intend to use Flux.
 
+## Flux release repository
+Flux builds are distributed via the [Clojars](https://clojars.org/) community maintained repository for open source libraries. A sample Maven settings file with relevant public repositories is available here : [Maven user settings ](https://github.com/flipkart-incubator/flux/blob/master/docs/settings.xml) (Note : The artifactory settings may need to be suitably modified if you have a local instance or removed altogether if your build relies entirely on public repositories.)
+
+Add the following repository to your Maven settings or POM build file to access releases builds:
+
+```xml
 <repository>
-    <snapshots/>
-    <id>snapshots</id>
-    <name>libs-snapshots</name>
-    <url>http://artifactory.nm.flipkart.com:8081/artifactory/libs-snapshots-local</url>
+    <id>clojars</id>
+    <name>Clojars repository</name>
+    <url>https://clojars.org/repo</url>
 </repository>
-
 ```
+## Maven artifacts
+Flux is made up of multiple modules. These modules allow users to write their own workflows using the client SDK or just use the runtime engine and its Http API interface.
+Version of these artifacts map to stable releases. For e.g. **1.0.0** for Version 1.0.0.
+
+### Client SDK
+| GroupID/Org | ArtifactID/Name | Description |
+|:------------|:----------------|:------------|
+| com.flipkart.flux   | client   |     Client SDK for writing workflows and state machines
