@@ -5,7 +5,7 @@ Table Of Contents
     * [[ Download ]]
     * [[ Basic Annotations ]]
     * [[ Examples ]]
-* [[Modelling Using Flux]]
+* [[Using Flux]]
     * [[Traditional State Machine - Order Fulfilment]]
     * [[Dynamic Fork-Join]]
     * [[Suspend/Resume]]
