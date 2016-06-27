@@ -11,6 +11,18 @@ Run the following script to setup a skeleton database for use in Flux
 ```
 ./setup_db.sh
 ```
+---
+#### Example: Concurrent execution of tasks
+We've put up an example to demonstrate the power of flux to run multiple independent tasks concurrently.
+For this, please check out class `com.flipkart.flux.examples.concurrent.EmailMarketingWorkflow`
+
+To run the class, the codebase must be built and the database setup using steps documented above.
+Then, you can run the class using:
+```
+cd examples
+./run_example.sh com.flipkart.flux.examples.concurrent.RunEmailMarketingWorkflow
+```
+Or, simply run `com.flipkart.flux.examples.concurrent.RunEmailMarketingWorkflow` in your IDE
 
 ---
 
@@ -27,3 +39,21 @@ cd examples
 ```
 
 Or, simply run `com.flipkart.flux.examples.decision.RunUserVerificationWorkflow` in your IDE
+
+--- 
+
+#### Example: Working with external events
+
+In a lot of cases, Workflows would need to wait for external events. 
+For example, Seller verifications would require manual intervention from the Customer Support team. Once the seller Id is generated, the workflow would essentially involve notifying customer support and waiting for them to verify the seller.
+
+This scenario is captured in `com.flipkart.flux.examples.externalevents.ManualSellerVerificationFlow`
+
+To run the class, the codebase must be built and the database setup using steps documented above
+Then, you can run the class using:
+```
+cd examples
+./run_example.sh com.flipkart.flux.examples.externalevents.RunManualSellerVerificationWorkflow
+```
+
+Or, simply run `com.flipkart.flux.examples.externalevents.RunManualSellerVerificationWorkflow` in your IDE
