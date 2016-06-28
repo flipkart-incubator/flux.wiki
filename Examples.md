@@ -24,6 +24,18 @@ cd examples
 ```
 Or, simply run `com.flipkart.flux.examples.concurrent.RunEmailMarketingWorkflow` in your IDE
 
+Following is a code snippet from the given example:
+```
+for (Email email : emails) {
+    emailDispatcher.sendEmail(email);
+}
+```
+When the `@Workflow` annotated method is invoked, the client library intercepts the call & further intercepts all calls made to `@Task` annotated methods.
+This is used to create a state machine representation and submitted to the Flux engine for execution.
+
+In flux, the following state machine is created:
+
+[[concurrent_workflow.png]]
 ---
 
 #### Example: Taking decisions in your workflow
@@ -40,6 +52,11 @@ cd examples
 
 Or, simply run `com.flipkart.flux.examples.decision.RunUserVerificationWorkflow` in your IDE
 
+Again, the client library intercepts the `@Workflow` method and creates the following state machine in the Flux Runtime
+
+[[decision_based_workflow.png]]
+
+The example in code has a lot more documentation explaining how this is achieved.
 --- 
 
 #### Example: Working with external events
@@ -57,3 +74,5 @@ cd examples
 ```
 
 Or, simply run `com.flipkart.flux.examples.externalevents.RunManualSellerVerificationWorkflow` in your IDE
+
+[[ external_event_workflow.png ]]
