@@ -22,6 +22,8 @@ Execution of `notify` and `log` depends on the output of `retrieveData(userId1)`
 
 Notice how the above code can be unit tested and even run locally just like vanilla java code.
 
+Please refer to [[ Examples ]] page to get a better idea at modelling flows using Flux
+
 ### Gotchas
 
 #### Reentrant methods and Stateless Classes
