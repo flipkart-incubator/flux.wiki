@@ -1,0 +1,17 @@
+### Monitoring via Hystrix
+
+All tasks executed within the Managed Runtime are executed as through Hystrix. Flux will expose a Hystrix monitoring dashboard where users can monitor run/error rates of their tasks
+
+[[ Flux-hystrix.png ]]
+
+### JMX metrics
+
+While Hystrix will cover statistics of user-given tasks, Flux runtime will expose its own metrics via JVM. 
+This includes metrics for the underlying Akka framework
+
+### Monitoring individual Workflows
+
+Flux also provides capabilities to monitor execution of individual workflows via the FSM visualisation page
+
+
+[[ Flux-serial-workflow.png ]]
