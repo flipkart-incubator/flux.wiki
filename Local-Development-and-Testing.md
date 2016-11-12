@@ -32,4 +32,6 @@ There are plans to support a Global Variable like construct by storing data with
 
 #### Backward Compatibility of methods
 When deploying code, there will be a time period where different _versions_ of the same method exist in the production cluster. Hence, it is important to maintain backward compatibility 
-There is provision to manage versioned tasks and workflows using the `version` attribute of the respective annotations. This, however, is not supported in the current version. A simple (but inconvenient) workaround is to change the name of tasks that break backward compatibility.
+There is provision to manage versioned tasks and workflows using the `version` attribute of the respective annotations. A simple (but inconvenient) workaround is to change the name of tasks that break backward compatibility.
+
+Multiple versions of Workflow/Task is supported from version 1.0.3-SNAPSHOT
