@@ -22,7 +22,7 @@ Then, you can run the class using:
 cd examples
 ./run_example.sh com.flipkart.flux.examples.concurrent.RunEmailMarketingWorkflow
 ```
-Or, simply run `com.flipkart.flux.examples.concurrent.RunEmailMarketingWorkflow` in your IDE
+Or, simply run `com.flipkart.flux.examples.concurrent.RunEmailMarketingWorkflow` in your IDE while keeping flux process running (you can start flux by running `com.flipkart.flux.initializer.FluxInitializer`)
 
 Following is a code snippet from the given example:
 ```
