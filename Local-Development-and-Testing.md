@@ -14,7 +14,7 @@ Consider the following code snippet
 Data dataSet1 =  retrieveData(userId1);
 Data dataSet2 =  retrieveData(userId2);
 notify(dataSet1);
-log(dataSet2);
+log(dataSet1);
 ```
 
 In the above example, the 2 calls to `retrieveData` are independent of each other, i.e the Flux engine deems them fit for execution as soon as the workflow is invoked.
