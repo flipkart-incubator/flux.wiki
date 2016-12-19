@@ -41,3 +41,8 @@ Version of these artifacts map to stable releases. For e.g. **1.0.0** for Versio
 | GroupID/Org | ArtifactID/Name | Description |
 |:------------|:----------------|:------------|
 | com.flipkart.flux   | persistence-mysql   |     Persistence bindings for MySQL
+
+### Redriver
+| GroupID/Org | ArtifactID/Name | Description |
+|:------------|:----------------|:------------|
+| com.flipkart.flux   | redriver   |     Used for global retries (refer redriver section of feature set)
