@@ -25,3 +25,7 @@ public someEvent task() {
 
 ### Redriver
 Redriver executes stalled/zombie `Task` instances including those that missed an execution schedule because of node failure in the Flux cluster.
+
+Redriver functionality is achieved by storing Task id and scheduledTime in DB on task execution request. Once the task execution is done the entry would be deleted from DB. If the task is not getting executed for a specified time (redriver delay time), Redriver asks one of the available cluster nodes to execute the task.  
+
+Redriver runs on the oldest member of the cluster.
