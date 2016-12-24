@@ -12,4 +12,5 @@ Table Of Contents
         * [[Monitoring features]]
 * [[Feature Set]]
     * [[Retries and Redriver]]
+    * [[Correlation Id]]
 * [[Design]]
