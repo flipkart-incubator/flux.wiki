@@ -1,5 +1,5 @@
 ### Retries
-Number of retries for a task can be configured using `@Task` annotation `retries` parameter. The default value is 0. Exponential backoff strategy is followed for retries i.e, the wait time between each retry is exponential in seconds e.g 2, 4, 8, 16, 32...... seconds.
+Number of retries for a task can be configured using `@Task` annotation `retries` parameter. The default value is 0. Exponential backoff strategy is followed for retries i.e, the wait time between each retry is exponential in seconds 2, 4, 8, 16, 32.......
 
 All the retries are performed in the same JVM unless there is a JVM or node crash. In case of the crash the remaining retries are done on a different node using `Redriver`.
 
