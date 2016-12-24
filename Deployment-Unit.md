@@ -32,7 +32,7 @@ workflowClasses: ["com.flipkart.flux.examples.externalevents.ManualSellerVerific
                   "com.flipkart.flux.examples.externalevents.NotificationService",
                   "com.flipkart.flux.examples.externalevents.SellerDataService"]
 ```
-In case you are using Guice (https://github.com/google/guice), you can mention the Guice Module class of your code, using key `guiceModuleClass`. Flux creates an injector with the provided module, uses the injector while instantiating user classes. This param is optional.
+In case you are using [Google Guice](https://github.com/google/guice) for DI, you can mention the Guice Module class of your code, using key `guiceModuleClass`. Flux creates an injector with the provided module, uses the injector while instantiating user classes. This param is optional.
 ```
 guiceModuleClass: "com.flipkart.flux.examples.externalevents.SellerVerificationWorkflowModule"
 ```
