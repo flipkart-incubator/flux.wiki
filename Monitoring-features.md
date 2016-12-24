@@ -7,7 +7,9 @@ All tasks executed within the Managed Runtime are executed as through Hystrix. F
 ### JMX metrics
 
 While Hystrix will cover statistics of user-given tasks, Flux runtime will expose its own metrics via JVM. 
-This includes metrics for the underlying Akka framework
+This includes metrics for the underlying Akka framework and resource level metrics.
+
+In addition to the above JMX metrics can also be published from within workflow task.
 
 ### Monitoring individual Workflows
 
