@@ -4,7 +4,7 @@ The following script compiles the flux runtime.
 ```
 
 To run the end-to-end examples, you must have a mysql installation running on your system. 
-To keep it simple we assume that the root user has create database privileges and works without a password. If these are not the settings on your system, please change `setup_db.sh` appropriately
+To keep it simple we assume that the root user has create database privileges and works without a password. If these are not the settings on your system, please change `setup_db.sh` and `configuration.yml` appropriately
 
 Run the following script to setup a skeleton database for use in Flux
 
