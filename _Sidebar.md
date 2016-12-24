@@ -8,6 +8,7 @@ Table Of Contents
 * [[Using Flux]]
     * [[Local Development and Testing]]
     * [[Working with a Managed Flux Runtime]]
+        * [[Deployment Unit]]
         * [[Monitoring features]]
 * [[Feature Set]]
 * [[Design]]
