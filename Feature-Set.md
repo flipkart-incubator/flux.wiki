@@ -24,6 +24,4 @@ Since we are providing complete flexibility to the user in terms of a task defin
 
 **Manual Intervention**:   Constructs for manual intervention to a workflow will also be provided. API for resuming an execution will be provided. 
 
-**Idempotency**:  Constructs for enforcing idempotency on a workflow/state machine instance will be provided.
-
 **Replay**: Constructs would be provided to replay/rerun a workflow from the beginning or from a particular state.
