@@ -5,5 +5,23 @@ All the retries are performed in the same JVM unless there is a JVM or node cras
 
 Internally retries are performed using [Akka scheduler](http://doc.akka.io/docs/akka/current/java/scheduler.html). Refer `com.flipkart.flux.impl.task.AkkaTask` class for the implementation.
 
+#### Error types
+###### Timeout
+All timed out tasks are retried if the configured retries for that task > 0.
+###### other exceptions
+If task execution results in an exception, the task WON'T be retried even if the configured retries are > 0.
+###### Retriable exception
+If you wish the task to be retried in case of exception, you can throw `FluxRetriableException` or wrap the occurred exception with `FluxRetriableException` and throw it. 
+```
+@Task(version = 1, retries = 2, timeout = 1000)
+public someEvent task() {
+     try {
+         // do some stuff
+     } catch(UserException ex) {
+         throw new FluxRetriableException("message", ex); //wrap the exception with FluxRetriableException to make Flux runtime to retry this task
+     }
+}
+``` 
+
 ### Redriver
 Redriver executes stalled/zombie `Task` instances including those that missed an execution schedule because of node failure in the Flux cluster.
