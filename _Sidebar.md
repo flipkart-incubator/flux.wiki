@@ -11,4 +11,5 @@ Table Of Contents
         * [[Deployment Unit]]
         * [[Monitoring features]]
 * [[Feature Set]]
+    * [[Retries and Redriver]]
 * [[Design]]
