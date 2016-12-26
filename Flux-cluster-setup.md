@@ -23,7 +23,7 @@ Using system property `flux.configurationFile` you can mention the path of the f
 ##### application.conf
 Located at `flux/task/src/main/resources/application.conf` and contains Akka specific configuration. Akka is used in Flux for task execution.  
 
-For cluster setup, change akka.remote.netty.tcp.hostname to current host IP and mention the seed nodes. The seed nodes are configured contact points for initial, automatic, join of the cluster. Refer to [Akka Cluster Usage](http://doc.akka.io/docs/akka/2.4/java/cluster-usage.html) documentation for details on how to setup Akka cluster.
+For cluster setup, change akka.remote.netty.tcp.hostname to current host IP and mention the seed nodes. The seed nodes are configured contact points for initial, automatic, join of the cluster. Refer to [Akka Cluster Usage](http://doc.akka.io/docs/akka/2.4/java/cluster-usage.html) documentation for more details.
 
 ##### log4j2.xml
 Located at `flux/runtime/src/main/resources/log4j2.xml` and contains all logging configuration. Using system property `log4j.configurationFile` you can mention the path of the file.
