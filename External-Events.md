@@ -27,6 +27,6 @@ Class `com.flipkart.flux.examples.externalevents.ManualSellerVerificationFlow` c
 ```
 sellerVerificationService.waitForVerification(null);
 ```
-- The name of event needs to be unique across the workflow.
+- The name of the External event needs to be unique across the workflow.
 
 
