@@ -5,6 +5,21 @@ It can used to uniquely identify a workflow instance processing an entity. To us
 
 Correlation Id is useful at a later stage in workflow lifecycle to post `ExternalEvent(s)`. Refer to class `com.flipkart.flux.examples.externalevents.ManualSellerVerificationFlow` for example.
 
+```
+    @Workflow(version = 1)
+    public void verifySeller(SellerId sellerId) {
+        // call tasks
+    }
+
+    public class SellerId implements Event {
+
+        @CorrelationId
+        private String correlationId;
+
+        //other fields
+    }
+```
+
 Correlation Id also ensures Idempotency of a workflow.
 
 ##### Gotchas 
