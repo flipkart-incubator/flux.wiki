@@ -10,6 +10,7 @@ Table Of Contents
     * [[Working with a Managed Flux Runtime]]
         * [[Deployment Unit]]
         * [[Monitoring features]]
+        * [[configuration]]
 * [[Feature Set]]
     * [[Retries and Redriver]]
     * [[Correlation Id]]
