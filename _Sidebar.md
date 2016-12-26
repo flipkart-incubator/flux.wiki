@@ -13,5 +13,5 @@ Table Of Contents
 * [[Feature Set]]
     * [[Retries and Redriver]]
     * [[Correlation Id]]
-    * [[Manual Events]]
+    * [[External Events]]
 * [[Design]]
