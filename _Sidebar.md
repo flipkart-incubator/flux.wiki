@@ -7,6 +7,7 @@ Table Of Contents
     * [[ Examples ]]
 * [[Using Flux]]
     * [[Local Development and Testing]]
+        * [[Flux bootup]]
     * [[Working with a Managed Flux Runtime]]
         * [[Deployment Unit]]
         * [[Monitoring features]]
