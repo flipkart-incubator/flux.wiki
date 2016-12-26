@@ -23,10 +23,10 @@ new FluxRuntimeConnectorHttpImpl(1000l,1000l,"http://flux_url:port/api/machines"
 Class `com.flipkart.flux.examples.externalevents.ManualSellerVerificationFlow` contains example code.
 
 ###### Points to be noted:
-1. Paas `null` in place of external event while calling a task which is dependant on external event.
+- Paas `null` in place of external event while calling a task which is dependant on external event.
 ```
 sellerVerificationService.waitForVerification(null);
 ```
-2. The name of event needs to be unique across the workflow.
+- The name of event needs to be unique across the workflow.
 
 
