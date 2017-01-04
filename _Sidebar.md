@@ -16,4 +16,5 @@ Table Of Contents
     * [[Retries and Redriver]]
     * [[Correlation Id]]
     * [[External Events]]
+    * [[Error codes]]
 * [[Design]]
