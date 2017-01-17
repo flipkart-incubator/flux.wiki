@@ -12,10 +12,13 @@ The structure of a deployment unit is as follows
 ```
 deployment_unit_name
    |
-   |-- main/
-   |-- lib/
-   |-- flux_config.yml
-   |-- other configuration files which belong to client
+   |-du_version_number
+       |
+       |-- main/
+       |-- lib/
+       |-- flux_config.yml
+       |-- other configuration files which belong to client
+
 ```
 
 `main` directory contains the client jar which contains workflow code. This directory is mandatory and in case of fat jar, keep the jar in this directory.  
@@ -41,4 +44,27 @@ You can mention the no.of dedicated Akka actors need to be created to execute a 
 taskConfig:
   com.flipkart.flux.integration.SimpleWorkflow_simpleStringReturningTask:
     executionConcurrency: 5
+```
+
+##### Example structure
+```
+/tmp/workflows
+│
+├── sample_du
+│   ├── 1
+│   │   ├── flux_config.yml
+│   │   ├── lib
+│   │   └── main
+│   ├── 2
+│   │   ├── flux_config.yml
+│   │   ├── lib
+│   │   └── main
+│   └── 3
+│       ├── flux_config.yml
+│       ├── lib
+│       └── main
+└── sfs
+    └── 1
+        ├── flux_config.yml
+        └── main
 ```
