@@ -68,3 +68,28 @@ taskConfig:
         ├── flux_config.yml
         └── main
 ```
+
+#### Dynamic load and unload
+##### Load
+To load a deployment unit dynamically, place the deployment unit on the disk according to specified structure. After that make a POST call to Flux runtime to load on below path.
+```
+http://<flux_url>:<port>/api/deployment/load?name=<deployment_unit_name>&version=<deployment_unit_version>
+```
+For example
+```
+http://localhost:9998/api/deployment/load?name=sample_du&version=2
+```
+##### Unload
+To unload a deployment unit dynamically, make a POST call to Flux runtime to unload on below path.
+```
+http://<flux_url>:<port>/api/deployment/unload?name=<deployment_unit_name>&version=<deployment_unit_version>
+```
+For example
+```
+http://localhost:9998/api/deployment/unload?name=sample_du&version=1
+```
+<b>Note</b>:
+
+1. Unloading WON'T delete any files from disk. It will unload from the memory. 
+2. Make sure you are unloading the earliest version.
+3. Dynamic load WON'T support changing the `execution concurrency` of a task. Say you have a task `foo` which is present `sample_du` deployment unit `version 1` and `version 2`. And `sample_du version 1` is already loaded at the time of booting, and now you are trying to load `version 2`. If the `execution concurrency` of the task is changed in `version 2` config file, then it has to be changed in `version 1` config file as well, and the Flux process has to be restarted to take effect.
