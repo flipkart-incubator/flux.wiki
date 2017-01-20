@@ -90,6 +90,6 @@ http://localhost:9998/api/deployment/unload?name=sample_du&version=1
 ```
 <b>Note</b>:
 
-1. Unloading WON'T delete any files from disk. It will unload from the memory. 
+1. Unloading WON'T delete any files from disk. It will unload the objects from the memory. Also it won't terminate the threads which were allocated to process current deployment unit's tasks as per version 1.0. So to do unload cleanly, we recommend removing the deployment unit from the disk and restarting the Flux process.
 2. Make sure you are unloading the earliest version.
 3. Dynamic load WON'T support changing the `execution concurrency` of a task. Say you have a task `foo` which is present `sample_du` deployment unit `version 1` and `version 2`. And `sample_du version 1` is already loaded at the time of booting, and now you are trying to load `version 2`. If the `execution concurrency` of the task is changed in `version 2` config file, then it has to be changed in `version 1` config file as well, and the Flux process has to be restarted to take effect.
