@@ -6,4 +6,4 @@ The same user code would exist in user application as well. A workflow is said t
 
 As shown, the Deployment unit is expected to contain User code, Dependencies (jars) and configuration so that it can be loaded within the Flux core runtime.
 
-Currently Flux reads all available deployment units on bootup. So to deploy a new deployment unit, flux process needs to be restarted. This behaviour will be changed in later releases.
+Flux reads all available deployment units on bootup. Also deployment units are loaded dynamically by placing the files on disk and making a rest call, refer Deployment Unit section for more details.
