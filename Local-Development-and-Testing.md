@@ -31,4 +31,4 @@ Storing state in classes is like maintaining a global variable across multiple m
 There are plans to support a Global Variable like construct by storing data within Flux. However, this is not supported yet.
 
 #### Underscores in Workflow/Task method names
-Don't use Underscore(_) in Workflow or Task method names as Underscores are used in Flux as a separator internally.
+Don't use Underscore(_) in Workflow or Task method names as Underscore is used in Flux as a separator internally.
