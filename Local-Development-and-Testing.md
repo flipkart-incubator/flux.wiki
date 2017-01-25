@@ -30,8 +30,5 @@ Please refer to [[ Examples ]] page to get a better idea at modelling flows usin
 Storing state in classes is like maintaining a global variable across multiple method invocations. In case of Flux, a method (within a workflow or across workflows) can be invoked in any available JVM - so maintaining a variable in one class in one JVM is pointless and _will_ result in bugs.
 There are plans to support a Global Variable like construct by storing data within Flux. However, this is not supported yet.
 
-#### Backward Compatibility of methods
-When deploying code, there will be a time period where different _versions_ of the same method exist in the production cluster. Hence, it is important to maintain backward compatibility 
-There is provision to manage versioned tasks and workflows using the `version` attribute of the respective annotations. A simple (but inconvenient) workaround is to change the name of tasks that break backward compatibility.
-
-Multiple versions of Workflow/Task is supported from version 1.0.3-SNAPSHOT
+#### Underscores in Workflow/Task method names
+Don't use Underscore(_) in Workflow or Task method names as Underscores are used in Flux as a separator internally.
