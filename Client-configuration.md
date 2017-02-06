@@ -22,3 +22,4 @@ You can override the value of `fluxRuntimeUrl` by providing system property `flu
 ```
 -Dflux.runtimeUrl=http://fluxUrl:port
 ```
+If both of the above mentioned, then system property takes the precedence.
