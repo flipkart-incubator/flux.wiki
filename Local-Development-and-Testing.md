@@ -32,3 +32,6 @@ There are plans to support a Global Variable like construct by storing data with
 
 #### Underscores in Workflow/Task method names
 Don't use Underscore(_) in Workflow or Task method names as Underscore is used in Flux as a separator internally.
+
+#### Varargs in Task parameters
+Varargs (variable arguments) are `not` supported in task parameters, but allowed in workflow parameters.
