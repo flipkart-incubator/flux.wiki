@@ -6,7 +6,7 @@ The following script compiles the flux runtime.
 To run the end-to-end examples, you must have a mysql installation running on your system. 
 To keep it simple we assume that the root user has create database privileges and works without a password. If these are not the settings on your system, please change `setup_db.sh` and `configuration.yml` appropriately
 
-Run the following script to setup a skeleton database for use in Flux
+Run the following script to setup a skeleton database for use in Flux. Flux has to be built first before running the setup script, as liquibase is used for setting up internally.
 
 ```
 ./setup_db.sh
@@ -76,3 +76,19 @@ cd examples
 Or, simply run `com.flipkart.flux.examples.externalevents.RunManualSellerVerificationWorkflow` in your IDE
 
 [[ external_event_workflow.png ]]
+
+#### Running/Debugging example workflows from IDE
+Once the database setup is over using the above mentioned setup script, you can run `com.flipkart.flux.examples.WorkflowExecutionDemo` class from IDE to run or debug the workflows in local.
+```
+Usage: com.flipkart.flux.examples.WorkflowExecutionDemo <module_name> <workflow_class_fqn> 
+           module_name : name of user module in which workflow code is present, for ex: examples
+           workflow_class_fqn: fully qualified name of main class which triggers user workflow execution at client side
+                               ex: com.flipkart.flux.examples.concurrent.RunEmailMarketingWorkflow
+ 
+This demo class requires maven to copy dependencies to create a sample deployment unit structure.
+If maven is NOT present on the class path pass its absolute location as third argument
+ 
+       for ex: WorkflowExecutionDemo <module_name> <workflow_class_fqn> /opt/apache-maven-3.3.3/bin/mvn
+ 
+```
+
