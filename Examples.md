@@ -111,3 +111,13 @@ If maven is NOT present on the class path pass its absolute location as third ar
  
 ```
 
+In the Eclipse IDE, this would translate to doing the following Run Configuration:
+```
+Project : examples
+Main class : com.flipkart.flux.examples.WorkflowExecutionDemo
+Program arguments : examples com.flipkart.flux.examples.externalevents.RunManualSellerVerificationWorkflow /usr/local/bin/mvn
+```
+Ensure you set the Working directory to the location you have cloned Flux to. For e.g.
+```
+Working directory : /Users/codeninja/Documents/workspace/github/flux
+```
