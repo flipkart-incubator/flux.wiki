@@ -112,7 +112,7 @@ If maven is NOT present on the class path pass its absolute location as third ar
 ```
 
 In the Eclipse IDE, this would translate to the following Run Configuration:
-```xml
+```
 Project : examples
 Main class : com.flipkart.flux.examples.WorkflowExecutionDemo
 Program arguments : examples com.flipkart.flux.examples.externalevents.RunManualSellerVerificationWorkflow /usr/local/bin/mvn
