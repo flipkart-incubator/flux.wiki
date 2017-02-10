@@ -121,3 +121,11 @@ Ensure you set the Working directory to the location you have cloned Flux to. Fo
 ```
 Working directory : /Users/codeninja/Documents/workspace/github/flux
 ```
+In IntelliJ Idea:
+```
+Main class: com.flipkart.flux.examples.WorkflowExecutionDemo
+Program arguments: examples com.flipkart.flux.examples.decision.RunUserVerificationWorkflow
+Working directory : /Users/codeninja/Documents/workspace/github/flux
+
+Use classpath of module: examples
+```
