@@ -1,7 +1,7 @@
 
 Some of the basic constructs are as follows
 
-####`@WorkFlow`
+#### `@WorkFlow`
 A method can be marked with the `@Workflow` annotation to indicate that it is a workflow definition.
 Note that a method annotated with `@Workflow` must return void
 
@@ -11,7 +11,7 @@ Note that a method annotated with `@Workflow` must return void
 | ---|---|--- |
 | version | yes | Flux runtime will ensure that `@Tasks` of the same version are executed as part of workflow orchestration |
 
-####`@Task`
+#### `@Task`
 Any method can be marked with the `@Task` annotation. This annotation can be used to denote re-entrant, stateless methods capable of executing a single, logical piece of work. As will be explained later, a `@Task` method can be executed on any JVM in a flux container. Thus, it is important that these methods work only on the input data and do not rely on any other state variables of a class.
 
 `@Task` supports the following parameters:
