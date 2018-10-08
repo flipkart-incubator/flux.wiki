@@ -11,6 +11,7 @@ Table Of Contents
         * [[Deployment Unit]]
         * [[Monitoring features]]
         * [[Client configuration]]
+    * [[Flux Isolation of Orchestration and Execution]]
     * [[Flux cluster setup]]
 * [[Feature Set]]
     * [[Retries and Redriver]]
