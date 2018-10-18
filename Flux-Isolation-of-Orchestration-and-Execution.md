@@ -13,9 +13,9 @@ Isolation is separation of orchestration/Flux Runtime logic and task execution f
 Flux environment. 
 ![](https://github.com/flipkart-incubator/flux/blob/master/docs/IsolationEnv.png)
 
-1. The Client N cluster as seen in the diagram above are hosted on the client/customer side and accessed via an ELB by the orchestration layer. Each of the execution cluster’s ELB needs to be registered to Flux backend, via api call from updated flux client provided to the customers. Flux client will also host the REST api layer on execution node to accept the Akka messages and forward them to respective routers running on the client/customer cluster. Client will have to link a new backend port (e.g. 8990 for their main service and 9997 for flux client) on their ELB to the Flux client execution provided REST layer or a namespace (e.g. /app for their main app and 
+1. The Client N cluster as seen in the diagram above are hosted on the client/customer side and accessed via an ELB by the orchestration layer. Each of the execution cluster’s ELB needs to be registered to Flux backend, via api call(details of API will be covered in next section). Flux client will also host the REST api layer on execution node to accept the Akka messages and forward them to respective routers running on the client/customer cluster. Client will have to link a new backend port (e.g. 8990 for their main service and 9997 for flux client) on their ELB to the Flux client execution provided REST layer or a namespace (e.g. /app for their main app and 
 /flux-client for flux) on their existing backend port itself and provide this configuration information to the 
-flux client module.With this, Scalability, Isolation and Multi-Tenancy issues will be handled since the execution load is completely moving into client hosted environment.
+flux orchestration runtime module via API. With this, Scalability, Isolation and Multi-Tenancy issues will be handled since the execution load is completely moving into client hosted environment.
  
 2. The Shared Cluster as seen in the diagram is architecturally a new set of boxes hosted behind a new flux 
 owned ELB and separated from the orchestration/runtime cluster. Existing customers can continue to function as is and orchestrator and executor can be scaled independent of each other. Scalability woes will be alleviated partially.
