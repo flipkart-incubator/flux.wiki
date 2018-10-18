@@ -9,7 +9,8 @@ Java Virtual Machine (JVM). Pertaining to this, all the client workflow jars are
 All these problems can be solved if we isolate execution of client tasks code to a separate JVM with only orchestration occurring in Flux Runtime.
 
 ### Architecture:
- 
+Isolation is separation of orchestration/Flux Runtime logic and task execution from same JVM to client's JVM for execution. Client should be able to host a standalone Flux Execution cluster or embed it with their main service, with it's endpoint ELB registered in Flux Orchestration Runtime Engine, block diagram below shows an overview of 
+Flux environment.
 ![](https://github.com/flipkart-incubator/flux/blob/master/docs/IsolationEnv.png)
 
 ### How to on-board/use Flux Isolation of Orchestration/Execution cluster ?
