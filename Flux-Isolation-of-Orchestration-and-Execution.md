@@ -9,6 +9,7 @@ Java Virtual Machine (JVM). Pertaining to this, all the client workflow jars are
 All these problems can be solved if we isolate execution of client tasks code to a separate JVM with only orchestration occurring in Flux Orchestration Runtime. With this availability, users will have a flexibility to have their own task execution clusters with only Orchestration occurring in Flux Runtime.
 
 ### Architecture:
+ 
 ![](https://github.com/flipkart-incubator/flux/blob/master/docs/IsolationEnv.png)
 
 ### How to on-board/use Flux Isolation of Orchestration/Execution cluster ?
