@@ -28,6 +28,6 @@ Users can choose to use a shared Execution Cluster for light weight tasks and ca
 2. If user chooses to use shared Execution Cluster, no action required from their end, we have already migrated
 to isolation of orchestration and execution (shared cluster) with no changes from client.
 3. If user chooses to have their own Execution Cluster (which is meant to be a purpose of isolating tasks execution as discussed in earlier sections), Flux Execution cluster can be setup with Flux-Execution debian being 
-deployed to all the machines in the cluster (Flux Team can do it) and register the Execution Cluster's ELB with
+deployed to all the machines in the cluster (Flux Team can do it) along with their Deployment Unit(DU) deployed, loaded and register the Execution Cluster's ELB with
 Flux Runtime via a POST api:
 http://<FluxRuntime_ELB_IP>/api/client-elb/create?clientId=<Unique_user_specific_Id>&clientElbUrl=<Client_Execution_ELB_IP>.
