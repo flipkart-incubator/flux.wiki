@@ -26,8 +26,20 @@ owned ELB and separated from the orchestration/runtime cluster. Existing custome
 1. As shown in block diagram above, execution of tasks will occur in a new cluster with an ELB as it's endpoint.
 Users can choose to use a shared Execution Cluster for light weight tasks and can alternatively choose to setup and own their own Execution cluster with it's ELB registered with Flux Orchestration Runtime.
 2. If user chooses to use shared Execution Cluster, no action required from their end, we have already migrated
-to isolation of orchestration and execution (shared cluster) with no changes from client.
+to isolation of orchestration and execution (shared cluster).
 3. If user chooses to have their own Execution Cluster (which is meant to be a purpose of isolating tasks execution as discussed in earlier sections), Flux Execution cluster can be setup with Flux-Execution debian being 
 deployed to all the machines in the cluster (Flux Team can do it) along with their Deployment Unit(DU) deployed, loaded and register the Execution Cluster's ELB with
 Flux Runtime via a POST api:
-http://<FluxRuntime_ELB_IP>/api/client-elb/create?clientId=<Unique_user_specific_Id>&clientElbUrl=<Client_Execution_ELB_IP>.
+```
+Create(POST): http://<Flux_Runtime_Elb>/api/client-elb/create?clientId=<Unique_user_specific_Id>&clientElbUrl=<Client_Execution_Elb>
+```
+Other operations like update, delete and read can be performed on this Client-Elb resource via:
+```
+Read(GET): http://<Flux_Runtime_Elb>/api/client-elb/findById?clientId=<Unique_user_specific_Id>
+
+Update(POST): http://<Flux_Runtime_Elb>/api/client-elb/update?clientId=<Unique_user_specific_Id>&clientElbUrl=<Client_Execution_Elb>
+
+Delete(POST): http://<Flux_Runtime_Elb>/api/client-elb/delete?clientId=<Unique_user_specific_Id> 
+
+```
+Now, with this cluster settings, requests coming in to Flux Runtime will submit events for tasks execution to their respective Execution cluster's Elb endpoint.
