@@ -1,4 +1,4 @@
-This section covers Need, Architecture and Usage Details of isolation of orchestration and execution in Flux.
+This section covers Need, Architecture(high level) and Usage Details of isolation of orchestration and execution in Flux.
 
 ### Why isolation of Orchestration and Execution ?
 In current Managed Flux Runtime cluster, both orchestration of workflows and execution of tasks occurs in the same
