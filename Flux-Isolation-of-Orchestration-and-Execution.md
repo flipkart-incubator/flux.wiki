@@ -13,7 +13,7 @@ Java Virtual Machine (JVM). Pertaining to this, all the client workflow jars are
 All these problems can be solved if we isolate execution of client tasks code to a separate JVM with only orchestration occurring in Flux Runtime.
 
 ### Architecture:
-Isolation is separation of orchestration/Flux Runtime logic and task execution from same JVM to client's JVM for execution. Client should be able to host a standalone Flux Execution cluster or embed it with their main service, with it's endpoint ELB registered in Flux Orchestration Runtime Engine, block diagram below shows an overview of 
+Isolation is a separation of orchestration/Flux Runtime logic and task execution from same JVM to client's JVM for execution. Client should be able to host a standalone Flux Execution cluster or embed it with their main service, with it's endpoint ELB registered in Flux Orchestration Runtime Engine, block diagram below shows an overview of 
 Flux environment. 
 ![](https://github.com/flipkart-incubator/flux/blob/master/docs/IsolationEnv.png)
 
@@ -23,3 +23,11 @@ Flux environment.
 owned ELB and separated from the orchestration/runtime cluster. Existing customers can continue to function as is and orchestrator and executor can be scaled independent of each other. Scalability woes will be alleviated partially.
 
 ### How to on-board/use Flux Isolation of Orchestration/Execution cluster ?
+1. As shown in block diagram above, execution of tasks will occur in a new cluster with an ELB as it's endpoint.
+Users can choose to use a shared Execution Cluster for light weight tasks and can alternatively choose to setup and own their own Execution cluster with it's ELB registered with Flux Orchestration Runtime.
+2. If user chooses to use shared Execution Cluster, no action required from their end, we have already migrated
+to isolation of orchestration and execution (shared cluster) with no changes from client.
+3. If user chooses to have their own Execution Cluster (which is meant to be a purpose of isolating tasks execution as discussed in earlier sections), Flux Execution cluster can be setup with Flux-Execution debian being 
+deployed to all the machines in the cluster (Flux Team can do it) and register the Execution Cluster's ELB with
+Flux Runtime via a POST api:
+http://<FluxRuntime_ELB_IP>/api/client-elb/create?clientId=<Unique_user_specific_Id>&clientElbUrl=<Client_Execution_ELB_IP>.
