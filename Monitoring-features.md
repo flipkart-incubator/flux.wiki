@@ -1,6 +1,6 @@
 ### Monitoring via Hystrix
 
-All tasks executed within the Managed Runtime are executed as through Hystrix. Flux exposes a Hystrix monitoring dashboard where users can monitor run/error rates of their tasks. The default url is http://localhost:9999/admin/dashboard.
+All tasks executed within the Managed Runtime are executed as through Hystrix. Flux exposes a Hystrix monitoring dashboard where users can monitor run/error rates of their tasks. The default url is http://localhost:9999/admin/dashboard (for Orchestrator mode) and http://localhost:9996/admin/dashboard (for Executor mode).
 
 [[ Flux-hystrix.png ]]
 
