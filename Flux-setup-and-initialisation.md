@@ -32,4 +32,4 @@ Located at `flux/runtime/src/main/resources/log4j2.xml` and contains all logging
 ```
 
 ##### FluxInitializer
-`com.flipkart.flux.initializer.FluxInitializer` is initialization class. Run it. voila! Flux is up.
+`com.flipkart.flux.initializer.FluxInitializer` is the Flux initialisation class. Run it by specifying the relevant mode or none for a combined runtime.
