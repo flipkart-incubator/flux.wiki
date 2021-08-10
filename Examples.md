@@ -55,6 +55,7 @@ Again, the client library intercepts the `@Workflow` method and creates the foll
 [[decision_based_workflow.png]]
 
 The example in code has a lot more documentation explaining how this is achieved.
+
 --- 
 
 #### Example: Working with external events
