@@ -13,7 +13,7 @@ In addition to the above JMX metrics can also be published from within workflow 
 
 ### Monitoring individual Workflows
 
-Flux also provides capabilities to monitor execution of individual workflows via the FSM visualisation page. It is accessible via http://localhost:9999/admin/dashboard (for Combined mode) and http://localhost:9999/admin/fsmview (for Orchestration mode)
+Flux also provides capabilities to monitor execution of individual workflows via the FSM visualisation page. It is accessible via http://localhost:9999/admin/fsmview (for Combined mode) and http://localhost:9999/admin/fsmview (for Orchestration mode)
 
 
 [[ Flux-serial-workflow.png ]]
