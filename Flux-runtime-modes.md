@@ -11,6 +11,8 @@ The Combined or Managed mode is the simplest of deployments that combines both t
 The runtime view of the Combined mode with embedded Orchestration and Executon modules and interaction with Flux clients is as depicted here : 
 ![](https://github.com/flipkart-incubator/flux/blob/master/docs/Combined-runtime.png)
 
+----
+
 ### Orchestration Mode
 In the Orchestration Mode, the Flux runtime manages state for executing State Machines. This instance handles all data persistence for state transitions, Event data and the Re-driver's data storage. In this mode, the Flux Orchestrator can act as a gateway for executions that are delegated to another Flux runtime operating in Execution mode where the actual workflow and task executions happen. The Orchestration mode is always used in tandem with another Execution mode runtime and the points of integration/invocation is assumed to be a network load-balancer - typically an Elastic Load Balancer (ELB) infrastructure that routes requests to multiple Execution mode instances behind it. 
 You can run Flux Initializer in Orchestration mode like so :
