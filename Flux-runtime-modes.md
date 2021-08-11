@@ -17,13 +17,15 @@ You can run Flux Initializer in Orchestration mode like so :
 
 ` java -cp <classpath> com.flipkart.flux.initializer.FluxInitializer start orchestration`
 
-The runtime view of separate Orchestration and Execution runtimes, along with typical client invocations is depicted below:
-
-![](https://github.com/flipkart-incubator/flux/blob/master/docs/IsolationEnv.png)
-
 ### Execution Mode
 The Execution mode is used in tandem with an Orchestration mode Flux runtime instance; used to host & run Flux tasks in an isolated environment. The first degree of isolation is realized by separating all state management (in Orchestration runtime) and a shared task execution (Execution mode) runtime. The shared Execution runtime is useful where deployment units from multiple teams may be co-hosted on a single runtime. For further isolation, teams may deploy their own Execution runtime instances, fronted by an ELB. Team specific clusters allows for workload and infrastructure isolation, more control on deployment schedules.  
 
 You can run Flux Initializer in Execution mode like so :
 
 ` java -cp <classpath> com.flipkart.flux.initializer.FluxInitializer start execution`
+
+----
+
+The runtime view of separate Orchestration and Execution runtimes, along with typical client invocations is depicted below:
+
+![](https://github.com/flipkart-incubator/flux/blob/master/docs/IsolationEnv.png)
