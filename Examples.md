@@ -79,7 +79,10 @@ cd examples
 ### Running examples in isolated - Orchestration and Execution modes
 The same examples above may be executed in isolated mode like so, for e.g. :
 
-` run_separate_modes_example.sh com.flipkart.flux.examples.concurrent.RunEmailMarketingWorkflow `
+```
+cd examples
+run_separate_modes_example.sh com.flipkart.flux.examples.concurrent.RunEmailMarketingWorkflow
+```
 
 ----
 
