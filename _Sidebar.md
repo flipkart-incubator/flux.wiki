@@ -12,7 +12,6 @@ Table Of Contents
         * [[Monitoring features]]
         * [[Client configuration]]
     * [[Flux runtime modes]]
-    * [[Flux Isolation of Orchestration and Execution]]
     * [[Flux setup and initialisation]]
 * [[Feature Set]]
     * [[Retries and Redriver]]
