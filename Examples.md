@@ -1,3 +1,5 @@
+### Running examples in Combined runtime
+
 The following script compiles the flux runtime.
 ```
 ./build.sh noTests
@@ -73,6 +75,13 @@ cd examples
 ```
 
 [[ external_event_workflow.png ]]
+
+### Running examples in isolated - Orchestration and Execution modes
+The same examples above may be executed in isolated mode like so, for e.g. :
+
+` run_separate_modes_example.sh com.flipkart.flux.examples.concurrent.RunEmailMarketingWorkflow `
+
+----
 
 #### Running/Debugging example workflows from shell script
 To run the example workflow, the codebase must be built and the database setup using steps documented above.
