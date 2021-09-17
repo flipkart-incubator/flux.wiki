@@ -2,7 +2,7 @@ Table Of Contents
 * [[What is a State Machine]]
 * [[Introduction to Flux]]
 * [[Getting started and Examples]]
-    * [[ Download ]]
+    * [[ Download or Build]]
     * [[ Basic Annotations ]]
     * [[ Examples ]]
 * [[Using Flux]]
