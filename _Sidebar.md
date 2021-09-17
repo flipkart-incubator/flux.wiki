@@ -1,6 +1,6 @@
 Table Of Contents
 * [[What is a State Machine]]
-* [[Flux Introduction]]
+* [[What Flux is]]
 * [[Getting started and Examples]]
     * [[ Download ]]
     * [[ Basic Annotations ]]
