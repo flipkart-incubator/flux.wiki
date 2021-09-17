@@ -49,7 +49,14 @@ Version of these artifacts map to stable releases. For e.g. **1.0.0** for Versio
 
 ## Building Flux
 Flux uses the Maven build system. Flux may be built as follows after cloning from this github repository as follows: 
-`cd flux`
-`mvn clean install -DskipTests`
+
+```xml
+cd flux
+mvn clean install -DskipTests
+```
+
 In order to build with tests, execute:
+
+```xml
 `mvn -Dflux.orchestration.configurationFile=<path where flux is checked out>/flux/runtime/src/main/resources/packaged/orchestrationConfiguration.yml clean install`
+```
