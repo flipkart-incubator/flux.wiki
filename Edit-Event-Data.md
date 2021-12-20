@@ -14,7 +14,6 @@ Consider an instance of a Flux workflow defined in Figure 1 [we will refer to th
 Only triggered events with at least one of the next/immediate dependent state(s) in errored/sidelined/initialized state and none of these states in running state, in this case E1, are eligible for update of event data. There is only one state in Errored/Sidelined state dependent on input Event : In case of Event E4 which is a dependency for tasks T5, edit of event E4 data will be allowed only if task T5 is not in [Un-sidelined/Running/Completed] state.
 
 In general, in case of 2 or more immediate states/tasks dependent on an Event, behavior defined in following table holds true. Edit Allowed - A - if at least one immediate task dependent on input event is in the state defined in row/column Edit Not Allowed - NA
-
 ![Edit Event Data Conditions](https://github.com/flipkart-incubator/flux/raw/master/docs/EditEventDataConditions.png)
 
 With this provision, Flux Client or any external http call will be able to call an api to edit event data. This API will allow or decline event data edit based on condition/query as defined in the table above. If event data is edited/updated in storage, an audit entry will be added about the update of event data with its corresponding state Machine Id and event Name logged in audit record. However, for this release, since Event Data is updated, no data from history will be persisted in the storage, it will overwrite it. We will have a provision to store historical Event Data as well in a separate effort in future.
