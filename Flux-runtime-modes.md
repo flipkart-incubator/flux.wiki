@@ -12,8 +12,8 @@ The runtime view of the Combined mode with embedded Orchestration and Executon m
 ![](https://github.com/flipkart-incubator/flux/blob/master/docs/Combined-runtime.png)
 
 ----
-
 The low level design sequence is as follows:
+
 ![](https://github.com/flipkart-incubator/flux/blob/master/docs/CombinedModeSequence.png)
 ----
 
