@@ -22,4 +22,4 @@ Table Of Contents
     * [[Scheduled Events]]
     * [[Edit Event Data]]
     * [[Replay Events]]
-* [[Design]]
+* [[Design Approach]]
