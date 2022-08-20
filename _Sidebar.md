@@ -23,3 +23,4 @@ Table Of Contents
     * [[Edit Event Data]]
     * [[Replay Events]]
 * [[Design Approach]]
+* [[Optimisations]]
